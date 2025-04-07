@@ -15,10 +15,11 @@ Testing: How do we test it? I have access to a GKE, a kind (on intel and arm) an
 
 ## Requirements:
 * format must be attachable to OCI artefact into a well-defined `section`
-* OCI `section` must be readable by kubernetes elements (like a `policy-enforcer`)
+* OCI `section` must be readable by kubernetes elements (like a `policy-enforcer` or `policy-checker`)
 * OCI-runtime-app-profile-spec needs a `name` and a `section` , and a set of `mandatory fields`
-* `policy-enforcer` component must be stateless
-* `spec-watcher` component should be lightweight 
+* `policy-enforcer/checker` component must be stateless
+* `policy-enforcer/checker` should have toggle between `check` and `enforce` but otherwise be identical
+* `policy-observer` component should be lightweight 
 * `properties` must be analysed for broad coverage suitability: which types of properties can be used by `everyone`
 * the sys-call portion must be analysed for conversion into `seccomp` profiles
 * OCI `section` publishing must be includable in standard and accepted syntax like `docker push`
