@@ -1,0 +1,278 @@
+## Requirements:
+* format must be attachable to OCI artefact
+* OCI section must be readable by kubernetes elements (like a policy enforcer)
+* OCI-runtime-app-profile-spec needs a `name` and a `section` , and a set of `mandatory fields`
+
+
+## ideation: design
+### 1) Process
+
+
+
+
+
+## Work in Progess
+
+### Example app profile
+
+```
+Name:         replicaset-kubesploit-server-557cb8c98
+Namespace:    demo
+Labels:       kubescape.io/instance-template-hash=557cb8c98
+              kubescape.io/workload-api-group=apps
+              kubescape.io/workload-api-version=v1
+              kubescape.io/workload-kind=Deployment
+              kubescape.io/workload-name=kubesploit-server
+              kubescape.io/workload-namespace=demo
+              kubescape.io/workload-resource-version=1585275
+Annotations:  kubescape.io/completion: complete
+              kubescape.io/instance-id: apiVersion-apps/v1/namespace-demo/kind-ReplicaSet/name-kubesploit-server-557cb8c98
+              kubescape.io/resource-size: 30
+              kubescape.io/status: completed
+              kubescape.io/wlid: wlid://cluster-honeycluster/namespace-demo/deployment-kubesploit-server
+API Version:  spdx.softwarecomposition.kubescape.io/v1beta1
+Kind:         ApplicationProfile
+Metadata:
+  Creation Timestamp:  2025-03-24T19:15:43Z
+  Resource Version:    3
+  UID:                 466cad94-b192-4e95-b803-6174a4986d53
+Spec:
+  Architectures:
+    arm64
+  Containers:
+    Capabilities:
+      SETGID
+      SETPCAP
+      SETUID
+      SYS_ADMIN
+    Endpoints:  <nil>
+    Execs:
+      Args:
+        /bin/bash
+        -c
+         sleep infinity
+      Path:  /bin/bash
+      Args:
+        /usr/bin/sleep
+        infinity
+      Path:  /usr/bin/sleep
+      Args:
+        /usr/bin/sh
+        -c
+        clear; (bash || ash || sh)
+      Path:  /usr/bin/sh
+      Args:
+        /usr/bin/clear
+      Path:  /usr/bin/clear
+      Args:
+        /usr/bin/groups
+      Path:  /usr/bin/groups
+      Args:
+        /usr/bin/bash
+      Path:  /usr/bin/bash
+      Args:
+        /usr/bin/dircolors
+        -b
+      Path:  /usr/bin/dircolors
+      Args:
+        ./kubesploitServer-Linux-x64
+      Path:     ./kubesploitServer-Linux-x64
+    Image ID:   ghcr.io/k8sstormcenter/kubesploit-server@sha256:eecbef48fd0d1d8f93e5f654e1f0fd27d186ca27ce14560cc25d1f1a35280800
+    Image Tag:  ghcr.io/k8sstormcenter/kubesploit-server:latest
+    Name:       kubesploit-server
+    Opens:
+      Flags:
+        O_CLOEXEC
+        O_DIRECT
+        O_NONBLOCK
+        O_RDONLY
+      Path:  /
+      Flags:
+        O_RDWR
+      Path:  /dev/pts/0
+      Flags:
+        O_RDWR
+      Path:  /dev/pts/1
+      Flags:
+        O_CLOEXEC
+        O_NOCTTY
+        O_RDWR
+      Path:  /dev/pts/ptmx
+      Flags:
+        O_NONBLOCK
+        O_RDWR
+      Path:  /dev/tty
+      Flags:
+        O_RDONLY
+      Path:  /etc/bash.bashrc
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /etc/group
+      Flags:
+        O_RDONLY
+      Path:  /etc/inputrc
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /etc/ld.so.cache
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /etc/nsswitch.conf
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /etc/passwd
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /proc/⋯
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /proc/⋯/fd
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /proc/⋯/kernel/cap_last_cap
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /proc/⋯/maps
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /proc/⋯/setgroups
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /proc/⋯/status
+      Flags:
+        O_RDONLY
+      Path:  /root/.bashrc
+      Flags:
+        O_RDONLY
+      Path:  /sys/kernel/mm/transparent_hugepage/hpage_pmd_size
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /usr/lib/aarch64-linux-gnu/libc.so.6
+      Flags:
+        O_CLOEXEC
+        O_RDONLY
+      Path:  /usr/lib/aarch64-linux-gnu/libtinfo.so.6.3
+      Flags:
+        O_RDONLY
+      Path:  /usr/lib/terminfo/x/xterm
+    Rule Policies:
+      R0001:
+      R0002:
+      R0003:
+      R0004:
+      R0005:
+      R0006:
+      R0007:
+      R0008:
+      R0009:
+      R0010:
+      R0011:
+      R1000:
+      R1001:
+      R1002:
+      R1003:
+      R1004:
+      R1005:
+      R1006:
+      R1007:
+      R1008:
+      R1009:
+      R1010:
+      R1011:
+      R1012:
+      R1015:
+    Seccomp Profile:
+      Spec:
+        Default Action:  
+    Syscalls:
+      brk
+      capget
+      capset
+      chdir
+      clone
+      close
+      connect
+      copy_file_range
+      dup
+      dup3
+      epoll_create1
+      epoll_ctl
+      epoll_pwait
+      execve
+      exit_group
+      faccessat
+      faccessat2
+      fadvise64
+      fcntl
+      fstat
+      fstatfs
+      futex
+      getcwd
+      getdents64
+      getegid
+      geteuid
+      getgid
+      getgroups
+      getpeername
+      getpgid
+      getpid
+      getppid
+      getrandom
+      gettid
+      getuid
+      ioctl
+      keyctl
+      lseek
+      madvise
+      mmap
+      mprotect
+      munmap
+      nanosleep
+      newfstatat
+      openat
+      pipe2
+      ppoll
+      prctl
+      pread64
+      prlimit64
+      pselect6
+      read
+      readlinkat
+      rseq
+      rt_sigaction
+      rt_sigprocmask
+      rt_sigreturn
+      sched_getaffinity
+      sched_yield
+      sendmsg
+      set_robust_list
+      set_tid_address
+      setgid
+      setgroups
+      setns
+      setpgid
+      setsid
+      setuid
+      sigaltstack
+      socket
+      statfs
+      sysinfo
+      tgkill
+      uname
+      unshare
+      wait4
+      write
+      writev
+Status:
+Events:  <none>
+```
