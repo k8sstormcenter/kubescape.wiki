@@ -1,11 +1,17 @@
+# Brainstorm for extending OCI spec with runtime-security baseline profile
+
 ## Requirements:
-* format must be attachable to OCI artefact
-* OCI section must be readable by kubernetes elements (like a policy enforcer)
+* format must be attachable to OCI artefact into a well-defined `section`
+* OCI `section` must be readable by kubernetes elements (like a `policy-enforcer`)
 * OCI-runtime-app-profile-spec needs a `name` and a `section` , and a set of `mandatory fields`
+* `policy-enforcer` component must be stateless
+* `spec-watcher` component should be lightweight (candidate inspector-gadget component of kubescape)
 
 
-## ideation: design
+## Ideation: design
 ### 1) Process
+1) Dev publishes updated OCI artefact
+2) Dev runs `spec-producer`
 
 
 
