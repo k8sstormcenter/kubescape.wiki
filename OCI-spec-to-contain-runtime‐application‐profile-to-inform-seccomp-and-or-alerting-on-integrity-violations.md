@@ -1,4 +1,4 @@
-# Brainstorm for extending OCI spec with runtime-security baseline profile
+# Brainstorm for extending OCI spec/ SBOM with runtime-security baseline profile
 
 An OCI artefact comes with a baseline profile of `expected benign properties` such as sys-calls, caps, file-accesses, execs etc.
 Standard k8s-policy agent can ingest the spec `at any time` and compare it at runtime with `observed properties` such as sys-calls, caps, file-accesses.
@@ -15,20 +15,22 @@ Testing: How do we test it? I have access to a GKE, a kind (on intel and arm) an
 * OCI `section` must be readable by kubernetes elements (like a `policy-enforcer`)
 * OCI-runtime-app-profile-spec needs a `name` and a `section` , and a set of `mandatory fields`
 * `policy-enforcer` component must be stateless
-* `spec-watcher` component should be lightweight (candidate: inspector-gadget component of kubescape)
+* `spec-watcher` component should be lightweight 
 * `properties` must be analysed for broad coverage suitability: which types of properties can be used by `everyone`
 * the sys-call portion must be analysed for conversion into `seccomp` profiles
+* OCI `section` publishing must be includable in standard and accepted syntax like `docker push`
+* the above must not violate any of the `SBOM` standards
 
 
 ## Ideation: Design
 ### 1) Process
 1) Dev publishes updated OCI artefact
 2) Dev runs `spec-producer` 
-3)
+3) Dev runs all the software production pipelines, incl the `OCI spec publish` 
 
 PoC casting:
 `spec-producer` : kubescape 
-`
+`OCI spec publish` : @vadim : how do you incl custom stuff into
 
 
 
