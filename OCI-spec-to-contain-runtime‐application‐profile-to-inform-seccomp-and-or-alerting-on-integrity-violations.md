@@ -30,11 +30,11 @@ Testing: How do we test it? I have access to a GKE, a kind (on intel and arm) an
 4) SRE `installs update` to artefact via standard tooling 
 5) 
 
-PoC casting:
-`spec-producer` : kubescape 
-`OCI spec publish` : @vadim : how do you incl custom stuff into an image? 
-`install update`: `helm upgrade --install`
-
+#### PoC casting
+* `spec-producer` : kubescape  
+* `OCI spec publish` : @vadim : how do you incl custom stuff into an image? 
+* `install update`: `helm upgrade --install`
+* 
 
 
 
