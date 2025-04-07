@@ -4,6 +4,9 @@ An OCI artefact comes with a baseline profile of `expected benign properties` su
 Standard k8s-policy agent can ingest the spec `at any time` and compare it at runtime with `observed properties` such as sys-calls, caps, file-accesses.
 The `observed properties` are independent of `k8s and app-specifics`
 
+![image](https://github.com/user-attachments/assets/1e9b60b1-dd67-4ee0-ba16-b3e609a6ad87)
+
+
 
 Comment: Can it be directly converted in a seccomp profile ? Should it be? 
 
