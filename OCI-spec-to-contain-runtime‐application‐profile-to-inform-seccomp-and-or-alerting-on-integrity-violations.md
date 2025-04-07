@@ -32,13 +32,20 @@ Testing: How do we test it? I have access to a GKE, a kind (on intel and arm) an
 2) Dev runs `spec-producer` and extracts the OCI `section` for runtime-app-profile-spec
 3) Dev re-runs all the software production pipelines, incl the `OCI spec publish` 
 4) SRE `installs update` to artefact via standard tooling 
-5) 
+5) SRE makes a choice between `policy-enforce` and `policy-check`
+6) [assume the policy-checker/enforcer is already installed, otherwise install it]
+7) `policy-checker` ingests new OCI-`section`
+8) `policy-checker` [via k8s] instructs `policy-watcher` to watch
+9) `policy-watcher` reports any unexpected `properties` to `policy-checker`
+10) [if in enforcing mode] `policy-enforcer` does something blocking, like rollback `update` (4) 
+11) `policy-watcher` 's reports on unexpected properties are available somewhere-standard (like in the logs), SRE looks at them and derives insight
 
-#### PoC casting
-* `spec-producer` : kubescape  
-* `OCI spec publish` : @vadim : how do you incl custom stuff into an image? 
-* `install update`: `helm upgrade --install`
-* 
+#### PoC casting for a quick implementation
+* 2 `spec-producer` : kubescape 's `application-profile`
+* 3 `OCI spec publish` : @vadim : how do you incl custom stuff into an image? 
+* 4 `install update`: `helm upgrade --install`
+* 6 `policy-checker` : kyverno (or: with a hack: kubescape where we forbid it to learn and ask it to accept the ready-made profile)
+* 7 `policy-watcher` : same as 6
 
 
 
