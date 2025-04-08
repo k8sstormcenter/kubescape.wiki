@@ -51,7 +51,7 @@ Testing: How do we test it? I have access to a GKE, a kind (on intel and arm) an
 
 ## Research Questions
 1. Which type of applications can be baselined this way? 
-2. How to produce baseline profiles for highly interactive applications such as Jupyter?
+2. How to produce baseline profiles for highly interactive applications such as Jupyter? What type of load-testing (or traffic replay) is required?
 3. What are proper reactions and processes in case an anomaly is detected? In which cases (if any) should there be blocking behavior.
 
 ## Work in Progess
