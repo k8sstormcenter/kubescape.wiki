@@ -61,7 +61,7 @@ spec:
 * 4 `install update`: `helm upgrade --install`
 * 6 `policy-checker` : kubescape : in this fork, lets teach it to take an externally supplied `application-profile` . 
 * 7 `policy-watcher` : kubescape: once we convinced it to accept the externally supplied info
-* 8 `policy-enforcer` : this one is a bit dangerous, as we dont want to block production runtime processes just like that . 
+* 8 `policy-enforcer` : this one is a bit dangerous, as we dont want to block production runtime processes just like that . Here, I wonder if a conversion into a seccomp profile `at deploy time` is a viable idea 
 
 
 
