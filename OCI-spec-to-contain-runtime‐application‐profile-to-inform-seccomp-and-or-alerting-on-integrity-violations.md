@@ -17,14 +17,14 @@ Testing: How do we test it? I have access to a GKE, a kind (on intel and arm) an
 
 Should we also add network-endpoints that are known, such as?
 ```
-apiVersion: [spdx.softwarecomposition.kubescape.io/v1beta1](http://spdx.softwarecomposition.kubescape.io/v1beta1)
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
 kind: KnownServer
 metadata:
   name: github
 spec:
 - ipBlock: 142.250.1.100/24
   name: github-workflows
-  server: [github.com](http://github.com/)
+  server: github.com
 ```
 
 
@@ -57,7 +57,7 @@ spec:
 
 #### PoC casting for a quick implementation
 * 2 `spec-producer` : kubescape 's `application-profile`
-* 3 `OCI spec publish` : "stuff" parts of the `application-profile` in a json, sign it (cosign) and push it to OCI registry (see analogue here https://www.google.com/search?client=safari&rls=en&q=falco+oci+rules&ie=UTF-8&oe=UTF-8 )
+* 3 `OCI spec publish` : "stuff" parts of the `application-profile` in a json, sign it (cosign) and push it to OCI registry (see analogue here https://falco.org/blog/gitops-your-falco-rules/ )
 * 4 `install update`: `helm upgrade --install`
 * 6 `policy-checker` : kubescape : in this fork, lets teach it to take an externally supplied `application-profile` . 
 * 7 `policy-watcher` : kubescape: once we convinced it to accept the externally supplied info
