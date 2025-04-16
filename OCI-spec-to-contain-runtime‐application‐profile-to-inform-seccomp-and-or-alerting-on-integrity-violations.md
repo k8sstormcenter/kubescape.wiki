@@ -7,7 +7,7 @@ Standard k8s-policy agent can `ingest` this part of the OCI spec and compare it 
 The `observed properties` should be independent of k8s-versions/flavours and app-specifics.
 
 > [!IMPORTANT]  
-> PoC Live Lab now available [here](https://labs.iximiuz.com/courses/bill-of-behaviour-c070da3a/)
+> PoC Live Lab now available [here](https://labs.iximiuz.com/courses/bill-of-behaviour-c070da3a/) WIP
 
 <!--![image](https://github.com/user-attachments/assets/a62e0e08-4c88-4642-9644-a42a05141259)-->
 
