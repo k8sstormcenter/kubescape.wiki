@@ -92,6 +92,9 @@ Idea: create a generalized CRD that any eBPF profiler can read from / enforcer c
 
 ### Example app profile
 
+Not forget that there are global rules (for kubescape) and we must set them to NIL to get the full profile/anomaly.
+TODO: confirm with someone from kubescape/gadget that we are not making any implicit assumptions here
+
 ```
 Name:         pod-ping-app
 Namespace:    default
