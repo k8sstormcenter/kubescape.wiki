@@ -61,7 +61,7 @@ spec:
 #### PoC casting for a quick implementation
 * 2 `spec-producer` : kubescape 's `application-profile`
 * 3 `OCI spec publish` : "stuff" parts of the `application-profile` in a json, sign it (cosign) and push it to OCI registry (see analogue here https://falco.org/blog/gitops-your-falco-rules/ )
-* 4 `install update`: `helm upgrade --install`
+* 4 `install update`: kubectl apply `app-manifest` , kubectl apply `bob-crd`, kubectl apply `app-bob`
 * 6 `policy-checker` : kubescape : in this fork, lets teach it to take an externally supplied `application-profile` . 
 * 7 `policy-watcher` : kubescape: once we convinced it to accept the externally supplied info
 * 8 `policy-enforcer` : this one is a bit dangerous, as we dont want to block production runtime processes just like that . Here, I wonder if a conversion into a seccomp profile `at deploy time` is a viable idea 
