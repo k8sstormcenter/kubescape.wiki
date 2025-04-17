@@ -76,7 +76,10 @@ result: artefact in OCI registry
 JSON fields must contain following schema
 ```json
 Field-ID | Explanation | Example| Default
-
+Producer, What tool produced the BoB, spdx.softwarecomposition.kubescape.io/v1beta1, -
+Architecture, Processor , ARM64, amd64
+Capabilities{},list of caps, SETUID, 
+ 
 ```
 ### Consumer Side
 Idea: create a generalized CRD that any eBPF profiler can read from / enforcer can check against
