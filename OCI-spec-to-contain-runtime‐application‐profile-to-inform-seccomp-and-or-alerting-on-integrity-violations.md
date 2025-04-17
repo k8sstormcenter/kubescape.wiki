@@ -16,7 +16,7 @@ The `observed properties` should be independent of k8s-versions/flavours and app
 
 Comment: Can it be directly converted in a seccomp profile ? Should it be? 
 
-Testing: How do we test it? I have access to a GKE, a kind (on intel and arm) and a k3s on hetzner.
+Testing: We need to systematically test on different k8s, different archs, different artefact types (container, helm-chart etc)
 
 Should we also add network-endpoints that are known, such as?
 ```
@@ -66,6 +66,9 @@ spec:
 * 7 `policy-watcher` : kubescape: once we convinced it to accept the externally supplied info
 * 8 `policy-enforcer` : this one is a bit dangerous, as we dont want to block production runtime processes just like that . Here, I wonder if a conversion into a seccomp profile `at deploy time` is a viable idea 
 
+
+## Design Considerations
+### Vendor Side
 
 
 
