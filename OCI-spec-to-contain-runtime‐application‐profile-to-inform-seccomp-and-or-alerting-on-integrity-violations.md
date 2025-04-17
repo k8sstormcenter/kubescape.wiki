@@ -69,6 +69,17 @@ spec:
 
 ## Design Considerations
 ### Vendor Side
+record -> attach -> sign -> ship
+result: artefact in OCI registry
+
+### Registry Side
+JSON fields must contain following schema
+```json
+Field-ID | Explanation | Example| Default
+
+```
+### Consumer Side
+Idea: create a generalized CRD that any eBPF profiler can read from / enforcer can check against
 
 
 
