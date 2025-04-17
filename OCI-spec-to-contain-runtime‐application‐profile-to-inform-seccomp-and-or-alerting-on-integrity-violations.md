@@ -93,102 +93,63 @@ Idea: create a generalized CRD that any eBPF profiler can read from / enforcer c
 ### Example app profile
 
 ```
-Name:         replicaset-kubesploit-server-557cb8c98
-Namespace:    demo
-Labels:       kubescape.io/instance-template-hash=557cb8c98
-              kubescape.io/workload-api-group=apps
-              kubescape.io/workload-api-version=v1
-              kubescape.io/workload-kind=Deployment
-              kubescape.io/workload-name=kubesploit-server
-              kubescape.io/workload-namespace=demo
-              kubescape.io/workload-resource-version=1585275
-Annotations:  kubescape.io/completion: complete
-              kubescape.io/instance-id: apiVersion-apps/v1/namespace-demo/kind-ReplicaSet/name-kubesploit-server-557cb8c98
-              kubescape.io/resource-size: 30
+Name:         pod-ping-app
+Namespace:    default
+Labels:       kubescape.io/workload-api-version=v1
+              kubescape.io/workload-kind=Pod
+              kubescape.io/workload-name=ping-app
+              kubescape.io/workload-namespace=default
+              kubescape.io/workload-resource-version=1966
+Annotations:  kubescape.io/completion: partial
+              kubescape.io/instance-id: apiVersion-v1/namespace-default/kind-Pod/name-ping-app
+              kubescape.io/resource-size: 9
               kubescape.io/status: completed
-              kubescape.io/wlid: wlid://cluster-honeycluster/namespace-demo/deployment-kubesploit-server
+              kubescape.io/wlid: wlid://cluster-honeycluster/namespace-default/pod-ping-app
 API Version:  spdx.softwarecomposition.kubescape.io/v1beta1
 Kind:         ApplicationProfile
 Metadata:
-  Creation Timestamp:  2025-03-24T19:15:43Z
-  Resource Version:    3
-  UID:                 466cad94-b192-4e95-b803-6174a4986d53
+  Creation Timestamp:  2025-04-15T19:47:13Z
+  Resource Version:    4
+  UID:                 08396cda-4519-48ce-9c7c-9d530a19123a
 Spec:
   Architectures:
-    arm64
+    amd64
   Containers:
     Capabilities:
-      SETGID
-      SETPCAP
+      NET_RAW
       SETUID
-      SYS_ADMIN
-    Endpoints:  <nil>
+    Endpoints:
+      Direction:  inbound
+      Endpoint:   :32132/ping.php
+      Headers:
+        Host:
+          172.16.0.2:32132
+      Internal:  false
+      Methods:
+        GET
     Execs:
       Args:
-        /bin/bash
+        /bin/sh
         -c
-         sleep infinity
-      Path:  /bin/bash
+        ping -c 4 172.16.0.2
+      Path:  /bin/sh
       Args:
-        /usr/bin/sleep
-        infinity
-      Path:  /usr/bin/sleep
-      Args:
-        /usr/bin/sh
+        /bin/ping
         -c
-        clear; (bash || ash || sh)
-      Path:  /usr/bin/sh
-      Args:
-        /usr/bin/clear
-      Path:  /usr/bin/clear
-      Args:
-        /usr/bin/groups
-      Path:  /usr/bin/groups
-      Args:
-        /usr/bin/bash
-      Path:  /usr/bin/bash
-      Args:
-        /usr/bin/dircolors
-        -b
-      Path:  /usr/bin/dircolors
-      Args:
-        ./kubesploitServer-Linux-x64
-      Path:     ./kubesploitServer-Linux-x64
-    Image ID:   ghcr.io/k8sstormcenter/kubesploit-server@sha256:eecbef48fd0d1d8f93e5f654e1f0fd27d186ca27ce14560cc25d1f1a35280800
-    Image Tag:  ghcr.io/k8sstormcenter/kubesploit-server:latest
-    Name:       kubesploit-server
+        4
+        172.16.0.2
+      Path:     /bin/ping
+    Image ID:   docker.io/amitschendel/ping-app@sha256:99fe0f297bbaeca1896219486de8d777fa46bd5b0cabe8488de77405149c524d
+    Image Tag:  docker.io/amitschendel/ping-app:latest
+    Name:       ping-app
     Opens:
       Flags:
         O_CLOEXEC
-        O_DIRECT
-        O_NONBLOCK
         O_RDONLY
-      Path:  /
-      Flags:
-        O_RDWR
-      Path:  /dev/pts/0
-      Flags:
-        O_RDWR
-      Path:  /dev/pts/1
-      Flags:
-        O_CLOEXEC
-        O_NOCTTY
-        O_RDWR
-      Path:  /dev/pts/ptmx
-      Flags:
-        O_NONBLOCK
-        O_RDWR
-      Path:  /dev/tty
+      Path:  /usr/lib/x86_64-linux-gnu/libunistring.so.2.1.0
       Flags:
         O_RDONLY
-      Path:  /etc/bash.bashrc
-      Flags:
-        O_CLOEXEC
-        O_RDONLY
-      Path:  /etc/group
-      Flags:
-        O_RDONLY
-      Path:  /etc/inputrc
+      Path:  /var/www/html/ping.php
       Flags:
         O_CLOEXEC
         O_RDONLY
@@ -196,52 +157,19 @@ Spec:
       Flags:
         O_CLOEXEC
         O_RDONLY
-      Path:  /etc/nsswitch.conf
+      Path:  /lib/x86_64-linux-gnu/libc-2.31.so
       Flags:
         O_CLOEXEC
         O_RDONLY
-      Path:  /etc/passwd
+      Path:  /lib/x86_64-linux-gnu/libcap.so.2.44
       Flags:
         O_CLOEXEC
         O_RDONLY
-      Path:  /proc/⋯
+      Path:  /usr/lib/x86_64-linux-gnu/libidn2.so.0.3.7
       Flags:
         O_CLOEXEC
         O_RDONLY
-      Path:  /proc/⋯/fd
-      Flags:
-        O_CLOEXEC
-        O_RDONLY
-      Path:  /proc/⋯/kernel/cap_last_cap
-      Flags:
-        O_CLOEXEC
-        O_RDONLY
-      Path:  /proc/⋯/maps
-      Flags:
-        O_CLOEXEC
-        O_RDONLY
-      Path:  /proc/⋯/setgroups
-      Flags:
-        O_CLOEXEC
-        O_RDONLY
-      Path:  /proc/⋯/status
-      Flags:
-        O_RDONLY
-      Path:  /root/.bashrc
-      Flags:
-        O_RDONLY
-      Path:  /sys/kernel/mm/transparent_hugepage/hpage_pmd_size
-      Flags:
-        O_CLOEXEC
-        O_RDONLY
-      Path:  /usr/lib/aarch64-linux-gnu/libc.so.6
-      Flags:
-        O_CLOEXEC
-        O_RDONLY
-      Path:  /usr/lib/aarch64-linux-gnu/libtinfo.so.6.3
-      Flags:
-        O_RDONLY
-      Path:  /usr/lib/terminfo/x/xterm
+      Path:  /lib/x86_64-linux-gnu/libresolv-2.31.so
     Rule Policies:
       R0001:
       R0002:
@@ -268,10 +196,14 @@ Spec:
       R1011:
       R1012:
       R1015:
+      R1030:
     Seccomp Profile:
       Spec:
         Default Action:  
     Syscalls:
+      accept4
+      access
+      arch_prctl
       brk
       capget
       capset
@@ -279,74 +211,46 @@ Spec:
       clone
       close
       connect
-      copy_file_range
-      dup
-      dup3
-      epoll_create1
-      epoll_ctl
-      epoll_pwait
+      dup2
       execve
       exit_group
-      faccessat
-      faccessat2
-      fadvise64
       fcntl
       fstat
-      fstatfs
-      futex
       getcwd
-      getdents64
       getegid
       geteuid
       getgid
-      getgroups
-      getpeername
-      getpgid
       getpid
       getppid
       getrandom
-      gettid
+      getsockname
+      getsockopt
       getuid
       ioctl
-      keyctl
-      lseek
-      madvise
+      lstat
       mmap
       mprotect
       munmap
-      nanosleep
-      newfstatat
       openat
       pipe2
-      ppoll
+      poll
       prctl
-      pread64
       prlimit64
-      pselect6
       read
-      readlinkat
-      rseq
+      recvmsg
       rt_sigaction
       rt_sigprocmask
       rt_sigreturn
-      sched_getaffinity
-      sched_yield
-      sendmsg
-      set_robust_list
-      set_tid_address
-      setgid
-      setgroups
-      setns
-      setpgid
-      setsid
+      select
+      sendto
+      setitimer
+      setsockopt
       setuid
-      sigaltstack
+      shutdown
       socket
-      statfs
-      sysinfo
-      tgkill
-      uname
-      unshare
+      stat
+      times
+      vfork
       wait4
       write
       writev
