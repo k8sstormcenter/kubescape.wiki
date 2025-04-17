@@ -81,6 +81,9 @@ Architecture, Processor , ARM64, amd64
 Capabilities{},list of caps, SETUID, 
  
 ```
+The above is not a json, my markdown sucks 
+
+Kubescapes profile is not a yaml, it needs to be mapped, too.
 ### Consumer Side
 Idea: create a generalized CRD that any eBPF profiler can read from / enforcer can check against
 
