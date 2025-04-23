@@ -22,29 +22,29 @@ The `observed properties` should be independent of k8s-versions/flavours and app
 ## Requirements:
 * format must be attachable to OCI artefact into a well-defined `section` using a `predicate`
 * OCI `section` must be pulled by standard k8s tooling and unpacked
-* OCI-runtime-app-profile-spec needs a `name` and a `section` , and a set of `mandatory fields`
-* `policy-enforcer/checker` component must be stateless
-* `policy-enforcer/checker` should have toggle between `check` and `enforce` but otherwise be identical
-* `policy-observer` component should be lightweight 
+* OCI-runtime-app-profile-spec needs a `name` and a `section` , and a set of `mandatory fields` (see below)
+* `behaviour-observer` component should be eBPF and receive a `spec` of what it must do 
+* `BoB install process` must never be blocking, must not inconvience the user
+* `BoB customization` users must be able to accept/reject/modify their runtime-artefact-rules. Good defaults for big distros (like GKE/AKS) should be shipped 
+* `policy-observer` should be based on existing standards/toolings. Some rule engine
 * `properties` must be analysed for broad coverage suitability: which types of properties can be used by `everyone`
 * the sys-call portion must be analysed for conversion into `seccomp` profiles
-* OCI `section` publishing must be includable in standard and accepted syntax like `docker push`
+* OCI `section` publishing must be includable in standard and accepted syntax like `docker build --bob=true push`
 * the above must not violate any of the `SBOM` standards
 
 
 ## Ideation: Design
 ### 1) Process
-1) Dev publishes updated OCI artefact via `docker push` (normal w/o modification)
-2) Dev runs `spec-producer` and extracts the OCI `section` for runtime-app-profile-spec
-3) Dev re-runs all the software production pipelines, incl the `OCI spec publish` 
-4) SRE `installs update` to artefact via standard tooling 
-5) SRE makes a choice between `policy-enforce` and `policy-check`
-6) [assume the policy-checker/enforcer is already installed, otherwise install it]
-7) `policy-checker` ingests new OCI-`section`
-8) `policy-checker` [via k8s] instructs `policy-watcher` to watch
-9) `policy-watcher` reports any unexpected `properties` to `policy-checker`
-10) [if in enforcing mode] `policy-enforcer` does something blocking, like rollback `update` (4) 
-11) `policy-watcher` 's reports on unexpected properties are available somewhere-standard (like in the logs), SRE looks at them and derives insight
+1) Vendor-Dev publishes updated OCI artefact via `docker push` (normal w/o modification)
+2) Vendor-Dev runs `spec-producer` during load-testing and extracts the OCI `section` for runtime-app-profile-spec
+3) Vendor-Dev re-runs all the software production pipelines, incl the `OCI spec publish` , incl signature, attestation etc
+4) Customer-SRE `installs update` to artefact via standard tooling 
+5) Customer-SRE may set some parameters
+6) [assume the behaviour-observer is already installed, otherwise install it]
+7) `policy-checker` ingests new OCI-`section = bob` and applies it to the Customer cluster
+8) `behaviour-observer` reports its observed `properties` and Customer-SRE can `confirm` the integrity or `reject/edit`
+9) Customer-SRE has concluded `installation process` and `behaviour-observer` continues to report any unexpected `properties` to `policy-checker`
+
 
 #### PoC casting for a quick implementation
 * 2 `spec-producer` : kubescape 's `application-profile`
