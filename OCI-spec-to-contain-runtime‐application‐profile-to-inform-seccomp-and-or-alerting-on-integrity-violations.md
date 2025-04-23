@@ -2,33 +2,21 @@
 
 ## Meet BoB : the Bill of Behaviour 
 
-An OCI artefact comes with a baseline profile of `expected benign properties` such as sys-calls, caps, file-accesses, execs etc.
-Standard k8s-policy agent can `ingest` this part of the OCI spec and compare it at runtime with `observed properties` such as sys-calls, caps, file-accesses, execs....      
-The `observed properties` should be independent of k8s-versions/flavours and app-specifics.
+We propose:
+That vendors ship their software (as OCI artefacts) with a baseline profile of `expected benign properties` such as sys-calls, caps, file-accesses, execs and known networks. The artefacts are signed, attested and published analog to SBOMs. When consumed by `customers`, the installment process of a `BoB` means the customer `inherits` the vendors `runtime rules`, requiring a few (optional) parameters. After a certain profiling time the customer can `confirm/accept` the runtime rule configuration on their system (or modify it). 
+
+WIP:  
+The `observed properties` should be independent of k8s-versions/flavours and app-specifics. We are currently comparing k3s, kind (arm and x86), GKE. Please reach out for verifying the approach on other k8s-flavours .
 
 > [!IMPORTANT]  
-> PoC Live Lab now available [here](https://labs.iximiuz.com/courses/bill-of-behaviour-c070da3a/) WIP
+> PoC Live Lab now available [here](https://labs.iximiuz.com/courses/bill-of-behaviour-c070da3a/) WIP / it is live edited
 
 <!--![image](https://github.com/user-attachments/assets/a62e0e08-4c88-4642-9644-a42a05141259)-->
 
 ![BoBhighres](https://github.com/user-attachments/assets/e0b3283f-aba7-4c73-90bd-960d4ffa3632)
 
 
-Comment: Can it be directly converted in a seccomp profile ? Should it be? 
 
-Testing: We need to systematically test on different k8s, different archs, different artefact types (container, helm-chart etc)
-
-Should we also add network-endpoints that are known, such as?
-```
-apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
-kind: KnownServer
-metadata:
-  name: github
-spec:
-- ipBlock: 142.250.1.100/24
-  name: github-workflows
-  server: github.com
-```
 
 
 ## Requirements:
@@ -89,11 +77,22 @@ Idea: create a generalized CRD that any eBPF profiler can read from / enforcer c
 
 
 
-## Research Questions
+## Open Questions
 1. Which type of applications can be baselined this way? 
 2. How to produce baseline profiles for highly interactive applications such as Jupyter? What type of load-testing (or traffic replay) is required?
 3. What are proper reactions and processes in case an anomaly is detected? In which cases (if any) should there be blocking behavior.
-
+4. Should we create seccomp profiles directly on vendor side, as well. Who has tried this? Why is this not being done?
+5. Should we also add network-endpoints that are known, such as?
+```
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: KnownServer
+metadata:
+  name: github
+spec:
+- ipBlock: 142.250.1.100/24
+  name: github-workflows
+  server: github.com
+```
 ## Work in Progess
 
 ### Example app profile
