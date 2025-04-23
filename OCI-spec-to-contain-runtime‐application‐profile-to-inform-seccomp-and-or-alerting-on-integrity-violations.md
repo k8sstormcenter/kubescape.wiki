@@ -23,7 +23,7 @@ The `observed properties` should be independent of k8s-versions/flavours and app
 * format must be attachable to OCI artefact into a well-defined `section` using a `predicate`
 * OCI `section` must be pulled by standard k8s tooling and unpacked
 * OCI-runtime-app-profile-spec needs a `name` and a `section` , and a set of `mandatory fields` (see below)
-* `behaviour-observer` component should be eBPF and receive a `spec` of what it must do 
+* `behaviour-observer` component should be using eBPF (We should provide another `spec` for ppl to write their own) 
 * `BoB install process` must never be blocking, must not inconvience the user
 * `BoB customization` users must be able to accept/reject/modify their runtime-artefact-rules. Good defaults for big distros (like GKE/AKS) should be shipped 
 * `policy-observer` should be based on existing standards/toolings. Some rule engine
@@ -47,12 +47,13 @@ The `observed properties` should be independent of k8s-versions/flavours and app
 
 
 #### PoC casting for a quick implementation
-* 2 `spec-producer` : kubescape 's `application-profile`
-* 3 `OCI spec publish` : "stuff" parts of the `application-profile` in a json, sign it (cosign) and push it to OCI registry (see analogue here https://falco.org/blog/gitops-your-falco-rules/ )
-* 4 `install update`: kubectl apply `app-manifest` , kubectl apply `bob-crd`, kubectl apply `app-bob`
-* 6 `policy-checker` : kubescape : in this fork, lets teach it to take an externally supplied `application-profile` . 
-* 7 `policy-watcher` : kubescape: once we convinced it to accept the externally supplied info
-* 8 `policy-enforcer` : this one is a bit dangerous, as we dont want to block production runtime processes just like that . Here, I wonder if a conversion into a seccomp profile `at deploy time` is a viable idea 
+* 2 `spec-producer` : kubescape 's `application-profile` during benign traffic at vendor (e.g. cypress or load-test)
+* 3 `OCI spec publish` : `docker --bob=true build --push` 
+* 4 `install update`: User fills some params in configmap. Pull and extract, sustitue params > app-bob. kubectl apply `app-manifest` , kubectl apply `bob-crd`, kubectl apply `app-bob`
+* 5 `bob confirm`: vimdiff app-bob recorded-behaviour
+* 6 `policy-checker` : kubescape  
+* 7 `behaviour-observer` : kubescape 
+
 
 
 ## Design Considerations
