@@ -116,8 +116,8 @@ Here is a concrete Sketch with Comments
     "clone",
     "close"
   ],
-  "capabilities": [
-    "NET_RAW",
+  "capabilities": [. # TODO: repeat exercise with app that does `not` use the os directly. 
+    "NET_RAW",       # the ping capabilities are inherited from the os that its executed on. We hope that proper apps dont use os.util , but if they do, the capabilities will not translate across OSs, not even across nodes of different type in the same cluster
     "SETUID"
   ],
   "endpoints": [
