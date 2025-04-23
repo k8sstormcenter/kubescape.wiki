@@ -20,8 +20,8 @@ The `observed properties` should be independent of k8s-versions/flavours and app
 
 
 ## Requirements:
-* format must be attachable to OCI artefact into a well-defined `section`
-* OCI `section` must be readable by kubernetes elements (like a `policy-enforcer` or `policy-checker`)
+* format must be attachable to OCI artefact into a well-defined `section` using a `predicate`
+* OCI `section` must be pulled by standard k8s tooling and unpacked
 * OCI-runtime-app-profile-spec needs a `name` and a `section` , and a set of `mandatory fields`
 * `policy-enforcer/checker` component must be stateless
 * `policy-enforcer/checker` should have toggle between `check` and `enforce` but otherwise be identical
@@ -62,14 +62,109 @@ result: artefact in OCI registry
 
 ### Registry Side
 JSON fields must contain following schema
-```json
-Field-ID | Explanation | Example| Default
-Producer, What tool produced the BoB, spdx.softwarecomposition.kubescape.io/v1beta1, -
-Architecture, Processor , ARM64, amd64
-Capabilities{},list of caps, SETUID, 
- 
+
+Highlevel:
+```yaml
+Executables: Paths and arguments of executables that are expected to run.
+Network Connections: Expected network connections (IP addresses, DNS names, ports, protocols).
+File Access: Expected file access patterns (paths, read/write). 
+System Calls: Expected system calls.
+Capabilities: Expected Linux capabilities. #TBC differs accross containerruntimes -> TODO recapture the profile, check the image sha
+Image information: Image ID, Image Tag.
 ```
-The above is not a json, my markdown sucks 
+```json
+{
+  "version": "1.0",
+  "image_id": "docker.io/amitschendel/ping-app@sha256:99fe0f297bbaeca1896219486de8d777fa46bd5b0cabe8488de77405149c524d",
+  "image_tag": "docker.io/amitschendel/ping-app:latest",
+  "architectures":  "amd64",
+  "executables": [
+    {
+      "path": "/bin/ping",
+      "args": ["-c", "4", "placeholder maybe CIDR regex"]
+    },
+    {
+      "path": "/bin/sh",
+      "args": ["-c", "ping placeholder"] TODO: test or dig through the code if a regex works here, else we need to remove the args, or ask vendors to remove such non-generic pieces themselves. Probably good to let vendors commit to as much as possible
+    }
+  ],
+  "file_access": [
+    {
+      "path": "/var/www/html/ping.php",
+      "flags": ["O_RDONLY"]
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libc-2.31.so", TODO: think if there are cases when dynamic linking would be using something non-deterministic , thinking how podman or singularity could be doing things differently , are those relevant?
+      "flags": ["O_CLOEXEC", "O_RDONLY"]
+    }{
+      "path": "/lib/aarch64-linux-gnu/libc-2.31.so", HERE you see how glibc is being called between x86 and arm
+      "flags": ["O_CLOEXEC", "O_RDONLY"]
+    }
+  ],
+  "system_calls": [
+    "accept4",
+    "access",
+    "arch_prctl",
+    "brk",
+    "capget",
+    "capset",
+    "chdir",
+    "clone",
+    "close"
+  ],
+  "capabilities": [
+    "NET_RAW",
+    "SETUID"
+  ],
+  "endpoints": [
+    {
+      "direction": "inbound",
+      "endpoint": ":<PORT>/ping.php",
+      "headers": {
+        "Host": "probably wont be generic"
+      },
+      "internal": false,
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "endpoint": "k8sstormcenter.com:443",
+      "protocol": "tcp",
+      "internal": false,
+      "methods": [
+        "LETS RECORD AN EXAMPLE"
+      ]
+    },
+    {
+      "direction": "outbound",
+      "endpoint": "k8sstormcenter.com",
+      "protocol": "udp",
+      "internal": false,
+      "methods": [
+        "DNS_QUERY"
+      ],
+      "dns": {
+        "query_type": "A",
+        "query_name": "k8sstormcenter.com",
+        "response": {
+          "answer": [
+            {
+              "name": "k8sstormcenter.com",
+              "type": "A",
+              "ttl": 300,
+              "data": "192.168.1.100" # If vendors have known static addresses, this can be supplied as IPv4. TODO: add more examples for network (as they ll frequently change)
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+```
+
+
 
 Kubescapes profile is not a yaml, it needs to be mapped, too.
 ### Consumer Side
