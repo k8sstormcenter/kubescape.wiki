@@ -72,10 +72,13 @@ System Calls: Expected system calls.
 Capabilities: Expected Linux capabilities. #TBC differs accross containerruntimes -> TODO recapture the profile, check the image sha
 Image information: Image ID, Image Tag.
 ```
+
+Here is a concrete Sketch with Comments 
+
 ```json
 {
   "version": "1.0",
-  "image_id": "docker.io/amitschendel/ping-app@sha256:99fe0f297bbaeca1896219486de8d777fa46bd5b0cabe8488de77405149c524d",
+  "image_id": "docker.io/amitschendel/ping-app@sha256:99fe0f297bbaeca1896219486de8d777fa46bd5b0cabe8488de77405149c524d", # this will differ for arch as well
   "image_tag": "docker.io/amitschendel/ping-app:latest",
   "architectures":  "amd64",
   "executables": [
@@ -96,7 +99,8 @@ Image information: Image ID, Image Tag.
     {
       "path": "/lib/x86_64-linux-gnu/libc-2.31.so", TODO: think if there are cases when dynamic linking would be using something non-deterministic , thinking how podman or singularity could be doing things differently , are those relevant?
       "flags": ["O_CLOEXEC", "O_RDONLY"]
-    }{
+    },
+    {
       "path": "/lib/aarch64-linux-gnu/libc-2.31.so", HERE you see how glibc is being called between x86 and arm
       "flags": ["O_CLOEXEC", "O_RDONLY"]
     }
